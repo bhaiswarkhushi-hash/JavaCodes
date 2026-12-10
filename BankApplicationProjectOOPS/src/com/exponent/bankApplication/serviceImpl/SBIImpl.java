@@ -36,6 +36,13 @@ public class SBIImpl implements RBI {
         System.out.println("Enter the amount to open your Account ");
         ac.setAccountBalance(sc.nextDouble());
 
+        try {
+        	FileOperations.saveAccountDetails(ac);
+		}
+        catch (Exception e) {
+        	e.printStackTrace();
+		}
+       
         System.out.println("Account created successfully");
 
     }
